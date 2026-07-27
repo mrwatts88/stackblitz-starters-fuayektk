@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Dealer Academy | Student Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #e0e0e0;
+        background: #0a0a0a;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+        padding: 1.5rem 0;
+        border-bottom: 2px solid #d4af37;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #d4af37, #f4e4a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+        padding: 0.25rem 0.5rem;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover {
+        color: #d4af37;
+      }
+
+      .nav-links a.active {
+        color: #0a0a0a;
+        background: linear-gradient(135deg, #d4af37, #f4e4a6);
+      }
+
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+      }
+
+      .nav-toggle .bar {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: #e0e0e0;
+        margin: 6px 0;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0f3a2e 0%, #1a1a1a 100%);
+        padding: 4rem 0 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 20% 40%,
+            rgba(212, 175, 55, 0.12) 0%,
+            transparent 52%
+          ),
+          radial-gradient(
+            circle at 75% 90%,
+            rgba(15, 58, 46, 0.45) 0%,
+            transparent 50%
+          );
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 0.6rem;
+        background: linear-gradient(135deg, #ffffff, #d4af37);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        color: #b0b0b0;
+        font-size: 1.08rem;
+        max-width: 760px;
+      }
+
+      .overview {
+        padding: 2.5rem 0;
+        background: #121212;
+      }
+
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.2rem;
+      }
+
+      .overview-card {
+        background: linear-gradient(135deg, #1a1a1a, #141414);
+        border: 1px solid #2a2a2a;
+        border-radius: 14px;
+        padding: 1.25rem;
+      }
+
+      .overview-label {
+        color: #9b9b9b;
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .overview-value {
+        margin-top: 0.35rem;
+        font-size: 1.85rem;
+        color: #d4af37;
+        font-weight: 700;
+      }
+
+      .overview-note {
+        color: #b0b0b0;
+        font-size: 0.95rem;
+      }
+
+      .legend {
+        margin-top: 1.4rem;
+        background: linear-gradient(135deg, #101010, #171717);
+        border: 1px solid #2a2a2a;
+        border-radius: 12px;
+        padding: 1rem;
+        color: #b0b0b0;
+      }
+
+      .legend strong {
+        color: #f4e4a6;
+      }
+
+      .legend ul {
+        margin-top: 0.6rem;
+        margin-left: 1.1rem;
+      }
+
+      .tiers {
+        padding: 3rem 0 4.5rem;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.3rem;
+        margin-bottom: 2rem;
+        color: #ffffff;
+        position: relative;
+        padding-bottom: 1rem;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      }
+
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 1.4rem;
+      }
+
+      .tier-card {
+        background: linear-gradient(135deg, #1a1a1a, #101010);
+        border: 1px solid #2a2a2a;
+        border-radius: 16px;
+        padding: 1.25rem;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .tier-card:hover {
+        border-color: #d4af37;
+        transform: translateY(-2px);
+      }
+
+      .tier-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .tier-head h3 {
+        color: #f4e4a6;
+        font-size: 1.2rem;
+      }
+
+      .tier-status {
+        font-size: 0.82rem;
+        border-radius: 99px;
+        padding: 0.28rem 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .tier-status.eligible {
+        background: rgba(46, 163, 86, 0.2);
+        color: #59d48c;
+        border: 1px solid rgba(89, 212, 140, 0.35);
+      }
+
+      .tier-status.not-eligible {
+        background: rgba(212, 64, 64, 0.2);
+        color: #ff8383;
+        border: 1px solid rgba(255, 131, 131, 0.3);
+      }
+
+      .tier-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #9b9b9b;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .skill-list {
+        list-style: none;
+        display: grid;
+        gap: 0.95rem;
+      }
+
+      .skill-row {
+        background: #141414;
+        border: 1px solid #232323;
+        border-radius: 12px;
+        padding: 0.8rem;
+      }
+
+      .skill-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.8rem;
+        font-size: 0.93rem;
+      }
+
+      .skill-title {
+        color: #d9d9d9;
+      }
+
+      .skill-percent {
+        color: #d4af37;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        margin-top: 0.45rem;
+        height: 10px;
+        border-radius: 99px;
+        background: #202020;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 99px;
+        transition: width 0.4s ease;
+        background: linear-gradient(90deg, #5a4a1d, #d4af37 60%, #f4e4a6);
+      }
+
+      .stage {
+        margin-top: 0.45rem;
+        font-size: 0.78rem;
+        color: #9f9f9f;
+      }
+
+      footer {
+        background: #0a0a0a;
+        text-align: center;
+        padding: 2rem 0;
+        border-top: 1px solid #2a2a2a;
+        color: #808080;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        nav {
+          position: relative;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          right: 20px;
+          left: 20px;
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          padding: 12px;
+          background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+          border: 1px solid #2a2a2a;
+          border-radius: 14px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .nav-links li {
+          list-style: none;
+        }
+
+        .nav-links a {
+          display: block;
+          padding: 12px 10px;
+          border-radius: 10px;
+        }
+
+        .nav-links a:hover {
+          background: rgba(212, 175, 55, 0.08);
+        }
+
+        header {
+          padding: 1rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">THE DEALER ACADEMY</div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#program">Program</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Student Progress Dashboard</h1>
+        <p>
+          Track each student through all 5 tiers. Every skill point starts at 0%, moves to 33% after first instruction,
+          66% after repeated demonstrated performance, and 100% when they pass out of that tier.
+        </p>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="container">
+        <div class="overview-grid">
+          <article class="overview-card">
+            <p class="overview-label">Student</p>
+            <p class="overview-value" style="font-size: 1.5rem;">Jordan Parker</p>
+            <p class="overview-note">Start Date: Jan 15, 2026</p>
+          </article>
+          <article class="overview-card">
+            <p class="overview-label">Overall Progress</p>
+            <p class="overview-value" id="overallProgress">0%</p>
+            <p class="overview-note">Across all tier bullet points</p>
+          </article>
+          <article class="overview-card">
+            <p class="overview-label">Exam Eligible Tiers</p>
+            <p class="overview-value" id="eligibleCount">0 / 5</p>
+            <p class="overview-note">All bullet points at 66%+ required</p>
+          </article>
+          <article class="overview-card">
+            <p class="overview-label">Last Updated</p>
+            <p class="overview-value" style="font-size: 1.5rem;">Feb 14, 2026</p>
+            <p class="overview-note">Instructor update log: 3:20 PM</p>
+          </article>
+        </div>
+
+        <div class="legend">
+          <strong>Progress scale:</strong>
+          <ul>
+            <li><strong>0%</strong> Not taught yet</li>
+            <li><strong>33%</strong> Introduced in class</li>
+            <li><strong>66%</strong> Demonstrated multiple times (exam eligible if all bullets reach this)</li>
+            <li><strong>100%</strong> Tier passed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tiers">
+      <div class="container">
+        <h2 class="section-title">Tier Breakdown</h2>
+        <div class="tier-grid">
+          <article class="tier-card" data-tier="1">
+            <div class="tier-head">
+              <h3>Tier 1 | White Chip</h3>
+              <span class="tier-status">Pending</span>
+            </div>
+            <div class="tier-meta">
+              <span>Average: <strong class="tier-avg">0%</strong></span>
+              <span class="tier-rule">Exam at 66% each bullet</span>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row" data-progress="100">
+                <div class="skill-head"><span class="skill-title">Chip handling fundamentals</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="100">
+                <div class="skill-head"><span class="skill-title">Payout math accuracy</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="66">
+                <div class="skill-head"><span class="skill-title">Verbal table procedure</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tier-card" data-tier="2">
+            <div class="tier-head">
+              <h3>Tier 2 | Pink Chip</h3>
+              <span class="tier-status">Pending</span>
+            </div>
+            <div class="tier-meta">
+              <span>Average: <strong class="tier-avg">0%</strong></span>
+              <span class="tier-rule">Exam at 66% each bullet</span>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row" data-progress="66">
+                <div class="skill-head"><span class="skill-title">Blackjack hand flow</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="66">
+                <div class="skill-head"><span class="skill-title">Game pace and rhythm</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="33">
+                <div class="skill-head"><span class="skill-title">Error correction protocol</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tier-card" data-tier="3">
+            <div class="tier-head">
+              <h3>Tier 3 | Red Chip</h3>
+              <span class="tier-status">Pending</span>
+            </div>
+            <div class="tier-meta">
+              <span>Average: <strong class="tier-avg">0%</strong></span>
+              <span class="tier-rule">Exam at 66% each bullet</span>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row" data-progress="33">
+                <div class="skill-head"><span class="skill-title">Side bet execution</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="33">
+                <div class="skill-head"><span class="skill-title">Chain of command awareness</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Table control consistency</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tier-card" data-tier="4">
+            <div class="tier-head">
+              <h3>Tier 4 | Green Chip</h3>
+              <span class="tier-status">Pending</span>
+            </div>
+            <div class="tier-meta">
+              <span>Average: <strong class="tier-avg">0%</strong></span>
+              <span class="tier-rule">Exam at 66% each bullet</span>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Carnival game fundamentals</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Distraction resistance</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Advanced side bets</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tier-card" data-tier="5">
+            <div class="tier-head">
+              <h3>Tier 5 | Black Chip</h3>
+              <span class="tier-status">Pending</span>
+            </div>
+            <div class="tier-meta">
+              <span>Average: <strong class="tier-avg">0%</strong></span>
+              <span class="tier-rule">Exam at 66% each bullet</span>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Roulette procedures</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Baccarat procedures</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+              <li class="skill-row" data-progress="0">
+                <div class="skill-head"><span class="skill-title">Audition readiness</span><span class="skill-percent"></span></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="stage"></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 The Dealer Academy. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+        const stageText = (progress) => {
+          if (progress >= 100) return 'Tier requirement complete';
+          if (progress >= 66) return 'Demonstrated multiple times';
+          if (progress >= 33) return 'Taught in class';
+          return 'Not taught yet';
+        };
+
+        const tierCards = document.querySelectorAll('.tier-card');
+        let eligibleTiers = 0;
+        let totalProgress = 0;
+        let totalSkills = 0;
+
+        tierCards.forEach((card) => {
+          const rows = card.querySelectorAll('.skill-row');
+          const status = card.querySelector('.tier-status');
+          const tierAvg = card.querySelector('.tier-avg');
+
+          let tierTotal = 0;
+          let allExamReady = true;
+
+          rows.forEach((row) => {
+            const raw = Number(row.dataset.progress || 0);
+            const progress = clamp(raw, 0, 100);
+            const fill = row.querySelector('.progress-fill');
+            const percent = row.querySelector('.skill-percent');
+            const stage = row.querySelector('.stage');
+
+            fill.style.width = progress + '%';
+            percent.textContent = progress + '%';
+            stage.textContent = stageText(progress);
+
+            tierTotal += progress;
+            totalProgress += progress;
+            totalSkills += 1;
+
+            if (progress < 66) allExamReady = false;
+          });
+
+          const avg = rows.length ? Math.round(tierTotal / rows.length) : 0;
+          tierAvg.textContent = avg + '%';
+
+          if (allExamReady) {
+            eligibleTiers += 1;
+            status.textContent = 'Exam Eligible';
+            status.classList.add('eligible');
+            status.classList.remove('not-eligible');
+          } else {
+            status.textContent = 'Not Eligible';
+            status.classList.add('not-eligible');
+            status.classList.remove('eligible');
+          }
+        });
+
+        const overall = totalSkills ? Math.round(totalProgress / totalSkills) : 0;
+        const overallEl = document.getElementById('overallProgress');
+        const eligibleEl = document.getElementById('eligibleCount');
+        if (overallEl) overallEl.textContent = overall + '%';
+        if (eligibleEl) eligibleEl.textContent = eligibleTiers + ' / 5';
+
+        const btn = document.querySelector('.nav-toggle');
+        const links = document.getElementById('navLinks');
+        if (!btn || !links) return;
+
+        const closeMenu = () => {
+          links.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-label', 'Open menu');
+        };
+
+        const openMenu = () => {
+          links.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.setAttribute('aria-label', 'Close menu');
+        };
+
+        btn.addEventListener('click', () => {
+          const isOpen = links.classList.contains('open');
+          if (isOpen) closeMenu();
+          else openMenu();
+        });
+
+        links.addEventListener('click', (e) => {
+          if (e.target && e.target.tagName === 'A') closeMenu();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMenu();
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768) closeMenu();
+        });
+      })();
+    </script>
+  </body>
+</html>
